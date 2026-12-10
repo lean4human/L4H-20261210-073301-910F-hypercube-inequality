@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-073301-910F-hypercube-inequality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d\\ge 1$ be an integer and let $V=\\{0,1\\}^d$. Give each vertex $v\\in V$ a nonnegative real weight $x_v$. For $S\\subseteq V$ with $|S|=d+1$, let $A_S$ have columns $(v,1)^{\\mathsf T}$ for $v\\in S$. Prove that\n\n$$\n\\left(\\sum_{\\substack{S\\subseteq V\\\\ |S|=d+1}}\n  |\\det A_S|\\prod_{v\\in S}x_v\\right)\n\\left(\\sum_{v\\in V}x_v\\right)^{d-1}\n\\le\n\\prod_{i=1}^{d}\n  \\left(\\sum_{\\substack{v\\in V\\\\ v_i=0}}x_v\\right)\n  \\left(\\sum_{\\substack{v\\in V\\\\ v_i=1}}x_v\\right).\n$$",
+          "title": "The Hypercube Inequality in all positive dimensions",
+          "value": "The inequality bounds a weighted sum of normalized simplex volumes using the weight totals on the cube facets. The paper relates it to a Bézout-type inequality for zonoids in dimension $d+1$."
+        },
+        "zh": {
+          "statement": "设 $d\\ge 1$ 为整数，令 $V=\\{0,1\\}^d$。对每个顶点 $v\\in V$ 赋予非负实数权重 $x_v$。对满足 $|S|=d+1$ 的子集 $S\\subseteq V$，令 $A_S$ 的列为 $v\\in S$ 对应的 $(v,1)^{\\mathsf T}$。证明\n\n$$\n\\left(\\sum_{\\substack{S\\subseteq V\\\\ |S|=d+1}}\n  |\\det A_S|\\prod_{v\\in S}x_v\\right)\n\\left(\\sum_{v\\in V}x_v\\right)^{d-1}\n\\le\n\\prod_{i=1}^{d}\n  \\left(\\sum_{\\substack{v\\in V\\\\ v_i=0}}x_v\\right)\n  \\left(\\sum_{\\substack{v\\in V\\\\ v_i=1}}x_v\\right).\n$$",
+          "title": "任意正维度的超立方体不等式",
+          "value": "该不等式用超立方体各面的顶点权重总和控制单纯形归一化体积的加权和。论文将它与 $d+1$ 维带体的 Bézout 型不等式联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gennadiy Averkov",
+          "Katherina von Dichter",
+          "Ivan Soprunov"
+        ],
+        "locator": "§4.4, Eq. (16), printed pp. 14–15 (equation on p. 15). See also §1, Eq. (2), p. 5.",
+        "path": "README.md",
+        "prior_credit": "Averkov, von Dichter, and Soprunov state the inequality in Eqs. (2) and (16). Their §5 gives the inequality for d = 2 and Theorem 5.1 with the proof in §6 gives it for d = 3. TrureTuring proves the complete inequality for every positive dimension in D5.S0.FiniteGeometry.HypercubeInequality.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "26462c1cf62d7ad35db143d3f513aad2f878ce13",
+        "sha256": "0d0ba1d507140f8601b6cb326b5948cbb82143f7ff0082824ce8ad88bebb929b"
+      },
+      "state": "preparing",
+      "target_digest": "f2e59be1052b88d3fbdd5af7e90d4b690130c0a940bfed93b0b92595d3b86e26"
+    }
+  }
 }

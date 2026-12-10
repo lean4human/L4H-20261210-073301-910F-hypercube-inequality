@@ -24,6 +24,30 @@
           "value": "该不等式用超立方体各面的顶点权重总和控制单纯形归一化体积的加权和。论文将它与 $d+1$ 维带体的 Bézout 型不等式联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At d = 1 the exponent is zero and both endpoint facets appear. Degenerate vertex subsets have zero coefficient and zero real weights are permitted. Dimension zero is outside the quantified premise.",
+        "correspondence": {
+          "conclusion": "The weighted normalized volume sum times the total vertex weight to the d − 1 power is at most the product of the weights summed on each of the 2d coordinate facets.",
+          "correspondence": "Fin d → Bool represents V. A Finset subtype indexes the subsets once, Int.natAbs gives their nonnegative determinant coefficients, and the Boolean tests select the two facets per coordinate.",
+          "definitions": "The vertices are binary d-tuples. The augmented column at v consists of its binary coordinates and a final one. A size d+1 vertex subset has coefficient the absolute determinant, which equals the ambient normalized simplex volume.",
+          "hypotheses": "The dimension is a positive integer. The real weight assignment is arbitrary with pointwise nonnegativity at every vertex, so zero weights are allowed.",
+          "reviewer": "site-review-zwx1jqV3Lr7OTYvErqB6JrAh3FzobLcfO-gEBbo-ivo",
+          "scope": "The registered proposition is the all-positive-dimension cube inequality. The partial-polymatroid and projection formulations correspond by §4 of the paper, and the cases d = 2 and d = 3 are established in the paper.",
+          "source_statement": "Averkov, von Dichter, and Soprunov state the Hypercube Inequality in Eq. (2) on p. 5 and Eq. (16) on p. 15 of arXiv:2608.14909v1. Section 4.4 identifies d = n − 1 and writes the simplex coefficients and facet totals."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses finite sets, square integer determinants, finite sums, finite products, and real arithmetic. The independent solution wrapper has its own pinned TrureTuring dependency.",
+        "domains": "The Lean target uses natural d with 1 ≤ d, Boolean d-tuples for vertices, integers for augmented matrix entries, and real numbers for the weights and comparison.",
+        "evidence": {
+          "audit_sha256": "518d16f09d1b0550bf0d44ae403e867ab46ce0804d0b90683768c83ed007402c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "43f691cf3d9c253ec698ca74aab4cd25c58fa0f8b54ac0e6997abfb41119348d"
+        },
+        "nonvacuity": "Every positive dimension admits the all-ones weights and the d+1 vertices consisting of the origin and coordinate unit vertices, which give a nonzero normalized volume term.",
+        "preparer": "site-publication-26462c1cf62d7ad35db143d3f513aad2f878ce13",
+        "reviewer": "site-review-zwx1jqV3Lr7OTYvErqB6JrAh3FzobLcfO-gEBbo-ivo",
+        "source_sha256": "0d0ba1d507140f8601b6cb326b5948cbb82143f7ff0082824ce8ad88bebb929b",
+        "target_digest": "f2e59be1052b88d3fbdd5af7e90d4b690130c0a940bfed93b0b92595d3b86e26"
+      },
       "source": {
         "authors": [
           "Gennadiy Averkov",
@@ -36,7 +60,7 @@
         "revision": "26462c1cf62d7ad35db143d3f513aad2f878ce13",
         "sha256": "0d0ba1d507140f8601b6cb326b5948cbb82143f7ff0082824ce8ad88bebb929b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f2e59be1052b88d3fbdd5af7e90d4b690130c0a940bfed93b0b92595d3b86e26"
     }
   }

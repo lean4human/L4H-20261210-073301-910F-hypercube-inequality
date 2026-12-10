@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At d = 1 the total-weight exponent is zero and the product ranges over the single coordinate. Dimension zero is excluded by 1 ≤ d.",
+      "clause": "positive-dimension",
+      "conclusion": "The same inequality is required at each positive dimension, with the exponent and the facet index taken from that dimension.",
+      "definitions": "The dimension indexes the binary coordinates by Fin d. The paper sets the cube dimension d equal to n minus one in §4.4.",
+      "dependencies": "The dimension and cutoff use Mathlib natural numbers, and the coordinate index uses the finite type Fin d.",
+      "hypotheses": "The argument 1 ≤ d is the sole dimension restriction, followed by the choice of weights and pointwise nonnegativity.",
+      "nonvacuity": "The domain includes d = 1, and assigning the real number one to each of its two vertices gives admissible data.",
+      "quantifiers": "The opening of the frozen statement ranges over every integer dimension at least one. The Lean natural d with 1 ≤ d gives exactly that domain.",
+      "scope_and_credit": "Averkov, von Dichter, and Soprunov give the general cube statement in Eqs. (2) and (16). Their §7.5 describes the historically open range d ≥ 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero assignment and assignments supported on a proper subset are admitted throughout. The expression contains no division by total weight.",
+      "clause": "vertex-weights",
+      "conclusion": "The same global assignment x supplies the vertex factors in the simplex sum, the total-weight factor, and the facet sums.",
+      "definitions": "Fin d → Bool represents the binary tuples in V, with false corresponding to zero and true corresponding to one in each coordinate.",
+      "dependencies": "The weight function is typed using the real numbers and a finite function type. The paper states nonnegativity explicitly beside Eq. (2).",
+      "hypotheses": "For each vertex v the hypothesis is 0 ≤ x v. This admits an arbitrary nonnegative real value, including zero, without a normalization.",
+      "nonvacuity": "Constant weights zero and one are both admissible, and any weight supported at a single vertex is also allowed.",
+      "quantifiers": "After d is fixed, the proposition quantifies over every real function on the full set of cube vertices, and tests the sign at every vertex.",
+      "scope_and_credit": "The real nonnegative weight domain comes from Eq. (2) on p. 5 and carries over to the restatement in §4.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An arbitrary enumeration of S permutes the columns, and the row reindexing can also change determinant sign. The absolute value removes both sign choices.",
+      "clause": "augmented-columns",
+      "conclusion": "The matrix matching supplies the determinant for the normalized volume coefficient used in the left-hand side.",
+      "definitions": "The integer matrix augmentedCube uses the d coordinate rows and one extra row of ones. Restricting to S gives the columns (v, 1) of A_S.",
+      "dependencies": "The construction uses Mathlib matrices, the sum of the coordinate index and Unit for the last row, and a finite index equivalence for the determinant.",
+      "hypotheses": "The binary coordinates come from the vertex type. The subtype cardinality in hypercubeWeight ensures d+1 columns for the determinant.",
+      "nonvacuity": "At d = 1 the cube has both binary vertices, so the augmented square matrix on the two-vertex subset has determinant of absolute value one.",
+      "quantifiers": "For each positive dimension and each size d+1 vertex subset the augmented columns are obtained by taking the columns indexed by the subset.",
+      "scope_and_credit": "Section 4.4 on printed p. 14 supplies both the augmented columns and the determinant formula for normalized simplex volume.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An affinely dependent subset contributes zero through the determinant, and a subset containing any zero-weight vertex contributes zero through its weight product.",
+      "clause": "simplex-coefficients",
+      "conclusion": "Each summand multiplies the normalized volume coefficient by the product of the d+1 vertex weights indexed by the same subset.",
+      "definitions": "The absolute integer determinant cast to the reals is the coefficient |det A_S|. The paper identifies that coefficient with d! times the d-volume of the convex hull.",
+      "dependencies": "The Lean weight uses a Finset subtype, reindexing to a square integer matrix, Int.natAbs, the real cast, and a finite product.",
+      "hypotheses": "The index enforces distinct vertices and the stated cardinality. Affinely dependent subsets are included with coefficient zero.",
+      "nonvacuity": "The origin together with the d coordinate unit vertices gives a subset of size d+1 and normalized volume one at every positive dimension.",
+      "quantifiers": "The outer finite sum ranges over each size d+1 Finset of vertices exactly once. The inner product ranges over the vertices belonging to that Finset.",
+      "scope_and_credit": "The normalized volume and the sum over the unordered size d+1 subsets are the ones defined by the authors in §4.4 and used in Eqs. (2) and (16).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d = 1 the factor is one by the natural zero-power convention, even at zero total weight. For d greater than one the factor vanishes at zero total weight.",
+      "clause": "total-weight-power",
+      "conclusion": "The simplex sum is multiplied by exactly the d − 1 power of the total vertex weight, with the whole product on the left side of ≤.",
+      "definitions": "The sum in the second left-hand factor uses the full vertex type Fin d → Bool, and the first factor is the weighted simplex sum hypercubeWeight.",
+      "dependencies": "The second factor uses Mathlib finite sums of reals and natural exponentiation on the complete finite cube vertex type.",
+      "hypotheses": "The exponent uses natural subtraction d − 1. The hypothesis 1 ≤ d ensures that this equals the nonnegative integer exponent in the manuscript.",
+      "nonvacuity": "Constant unit weights give a strictly positive total in every positive dimension, so the total-weight factor can be nonzero.",
+      "quantifiers": "For every allowed dimension and weight assignment the total is formed by summing over all binary cube vertices before taking the natural power.",
+      "scope_and_credit": "The two left-hand factors and the exponent d − 1 are specified by the authors in Eq. (2) and its restatement Eq. (16).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero facet total is permitted and gives a zero factor. The d = 1 product still includes both endpoint facets and no strict comparison is imposed.",
+      "clause": "facet-inequality",
+      "conclusion": "The comparison is the weighted simplex term times the total-weight power ≤ the product of both facet totals per coordinate, accounting for all 2d facets from Eq. (16).",
+      "definitions": "For each Fin d coordinate, the if expressions select the two opposite facets and contribute zero for vertices outside the respective facet.",
+      "dependencies": "The Lean target uses Mathlib finite products, Boolean equality tests, real sums and ordering. The fixed TrureTuring proof concerns the subsequent proof workflow.",
+      "hypotheses": "The outer universal quantifiers range over every positive dimension and every real weight assignment with pointwise nonnegativity.",
+      "nonvacuity": "Choosing d = 1 and both vertex weights equal to one gives one on each side, exhibiting an admissible instance with positive sides.",
+      "quantifiers": "The comparison holds for each d and x satisfying the stated hypotheses. The right-hand product binds every coordinate and each inner sum runs over the full cube.",
+      "scope_and_credit": "The paper authors supply the general comparison, §5 gives d = 2, and Theorem 5.1 proves d = 3. The cited TrureTuring theorem covers every positive dimension.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "43f691cf3d9c253ec698ca74aab4cd25c58fa0f8b54ac0e6997abfb41119348d",
+  "repository": "lean4human/L4H-20261210-073301-910F-hypercube-inequality",
+  "reviewer_operation": "site-review-zwx1jqV3Lr7OTYvErqB6JrAh3FzobLcfO-gEBbo-ivo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete frozen statement and assumptions on README lines 5–15 and 23 agree with the nonnegative-weight restriction in Eq. (2), the determinant and facet identities in §4.4, and the full comparison in Eq. (16). Each positive dimension, arbitrary nonnegative real vertex assignment, distinct unordered size d+1 subset, absolute determinant coefficient, total-weight exponent, facet factor, and inequality direction is represented in Target.lean lines 5–23. The paper gives d = 2 and d = 3 results and records d ≥ 4 as open in §7.5.",
+  "source_digest": "0d0ba1d507140f8601b6cb326b5948cbb82143f7ff0082824ce8ad88bebb929b",
+  "target_id": "proposition"
+}
